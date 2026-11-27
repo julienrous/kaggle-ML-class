@@ -1,0 +1,21 @@
+{
+  "model": "boost",
+  "block": "intent",
+  "params": {
+    "max_leaf_nodes": 5,
+    "learning_rate": 0.0734,
+    "max_iter": 455,
+    "min_samples_leaf": 25,
+    "l2_regularization": 6
+  },
+  "id": "cdb478cfe91b",
+  "stage": 1176,
+  "f1_oof": 0.8467211254821875,
+  "threshold": 0.428606674546741,
+  "fold_f1": [
+    0.8471894984853585,
+    0.8522650439486139,
+    0.8405545927209706
+  ],
+  "seconds": 3.58
+}

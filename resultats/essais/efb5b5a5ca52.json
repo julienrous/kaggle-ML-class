@@ -1,0 +1,22 @@
+{
+  "model": "lightgbm",
+  "block": "reference",
+  "params": {
+    "n_estimators": 160,
+    "learning_rate": 0.15280138820741848,
+    "reg_lambda": 0.036500287295628556,
+    "colsample_bytree": 0.9783841361488321,
+    "num_leaves": 7,
+    "min_child_samples": 56
+  },
+  "id": "efb5b5a5ca52",
+  "stage": 629,
+  "f1_oof": 0.8463138952932576,
+  "threshold": 0.41114678522576115,
+  "fold_f1": [
+    0.8480400333611343,
+    0.8507787640261263,
+    0.8399518652226233
+  ],
+  "seconds": 0.8
+}

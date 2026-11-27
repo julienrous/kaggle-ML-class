@@ -1,0 +1,7 @@
+{
+  "melange_source": "d3f373d5f855",
+  "seuil": 0.4374770003055628,
+  "poids_vues_compte_actif": {"ecoutes_budget": 0.5, "qualite": 0.5},
+  "vue_sans_compte_actif": "historique",
+  "graines_de_controle": [20261127, 20261128]
+}

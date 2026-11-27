@@ -86,7 +86,7 @@ def predire(d, offres, blocs, parts, qualite, train, cible):
     return {"V1": vues["historique"], "V2": v2}
 
 
-def valider(entrees, graine):
+def valider(entrees, graine, cache):
     d, offres = entrees[:2]
     plis = d["fold"].copy()
     dev = np.flatnonzero(plis >= 0)
@@ -109,6 +109,11 @@ def valider(entrees, graine):
             probas[nom][folds == k] = p
         print(f"Graine {graine}, pli {k + 1}/3 terminé", flush=True)
     y = d["y"][dev]
+    hors_pli = pd.DataFrame({
+        "row_id": offres.row_id.iloc[dev].to_numpy(), "user_id": users[dev],
+        "pli": folds + 1, "buy": y, "p_v1": probas["V1"], "p_v2": probas["V2"],
+    })
+    hors_pli.to_csv(cache / f"hors_pli_{graine}.csv.gz", index=False)
     rapport = {}
     for nom, seuil in [("V1", V1["threshold"]), ("V2", RECETTE["seuil"])]:
         p = probas[nom]
@@ -143,7 +148,7 @@ def main():
     entrees = charger(args.data, args.cache)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     if args.action == "validation":
-        rapport = {g: valider(entrees, g) for g in (SEED, *RECETTE["graines_de_controle"])}
+        rapport = {g: valider(entrees, g, args.cache) for g in (SEED, *RECETTE["graines_de_controle"])}
         args.out.write_text(json.dumps(rapport, indent=2, ensure_ascii=False) + "\n")
     else:
         exporter(entrees, args.data, args.out)

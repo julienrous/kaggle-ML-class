@@ -6,7 +6,18 @@ import numpy as np
 import pandas as pd
 
 
-def mesures(data, offres):
+# Constantes choisies à la main par Julien ; `analyses/controles.py` mesure leur sensibilité.
+REGLAGES = dict(
+    seuil_saut=.3,          # une écoute sous 30 % du morceau compte comme un saut
+    prior_duree=.84,        # pseudo-observation pour la fraction écoutée hors sauts
+    prior_finies=.2, prior_sauts=.15, prior_recherche=.6, prior_sauvee=.2,
+    lissage_log=.5,         # lissage du rapport récent / ancien
+    jours_recents=14,
+)
+
+
+def lire_ecoutes(data, offres):
+    """Lit music_app.json une fois : une ligne par écoute, et l'ensemble des comptes actifs."""
     with (data / "music_app.json").open() as stream:
         historique = json.load(stream)
     instant = historique["history_ends_before"]
@@ -25,11 +36,18 @@ def mesures(data, offres):
                     raise ValueError("Écoute après la date de prédiction")
                 age = (coupe - date.fromisoformat(piste["played_at"][:10])).days
                 lignes.append((ident, piste["artist_id"], piste["played_ms"] / piste["track_ms"],
-                               piste["played_ms"] / 60000, age <= 14,
-                               piste["source"] == "search", piste["saved"]))
+                               piste["played_ms"] / 60000, age, piste["source"] == "search", piste["saved"]))
+    colonnes = ["music_app_user_id", "artist_id", "fraction", "minutes", "age", "cherche", "sauve"]
+    return pd.DataFrame(lignes, columns=colonnes), actifs
+
+
+def mesures(data, offres, reglages=None, ecoutes=None):
+    r = {**REGLAGES, **(reglages or {})}
+    brut, actifs = ecoutes if ecoutes is not None else lire_ecoutes(data, offres)
     cles = ["music_app_user_id", "artist_id"]
-    plays = pd.DataFrame(lignes, columns=[*cles, "fraction", "minutes", "recent", "cherche", "sauve"])
-    plays["longue"] = plays.fraction.ge(.3)
+    plays = brut.drop(columns="age").copy()
+    plays.insert(4, "recent", brut.age.le(r["jours_recents"]))
+    plays["longue"] = plays.fraction.ge(r["seuil_saut"])
     plays["fraction_longue"] = plays.fraction.where(plays.longue)
     plays["carre"] = plays.fraction_longue ** 2
     plays["complete"] = plays.fraction.ge(.999)
@@ -53,19 +71,19 @@ def mesures(data, offres):
 
     qualite = pd.DataFrame(index=agg.index)
     # Une pseudo-observation stabilise les estimations avec une seule écoute.
-    qualite["duree_hors_sauts"] = (agg.duree + .84) / (agg.longues + 1)
-    variance = (agg.carree + .84**2) / (agg.longues + 1) - qualite.duree_hors_sauts**2
+    qualite["duree_hors_sauts"] = (agg.duree + r["prior_duree"]) / (agg.longues + 1)
+    variance = (agg.carree + r["prior_duree"]**2) / (agg.longues + 1) - qualite.duree_hors_sauts**2
     qualite["variabilite_hors_sauts"] = np.sqrt(variance.clip(lower=0))
-    qualite["duree_autres"] = (somme.duree - agg.duree + .84) / (somme.longues - agg.longues + 1)
+    qualite["duree_autres"] = (somme.duree - agg.duree + r["prior_duree"]) / (somme.longues - agg.longues + 1)
     qualite["duree_relative"] = qualite.duree_hors_sauts - qualite.duree_autres
-    qualite["part_finies"] = (agg.finies + .2) / (agg.longues + 1)
-    qualite["part_sauts"] = (agg.courtes + .15) / (agg.nombre + 1)
-    qualite["part_recherche_longue"] = (agg.recherches_longues + .6) / (agg.longues + 1)
-    qualite["part_sauvee_longue"] = (agg.sauvegardes_longues + .2) / (agg.longues + 1)
+    qualite["part_finies"] = (agg.finies + r["prior_finies"]) / (agg.longues + 1)
+    qualite["part_sauts"] = (agg.courtes + r["prior_sauts"]) / (agg.nombre + 1)
+    qualite["part_recherche_longue"] = (agg.recherches_longues + r["prior_recherche"]) / (agg.longues + 1)
+    qualite["part_sauvee_longue"] = (agg.sauvegardes_longues + r["prior_sauvee"]) / (agg.longues + 1)
     qualite["part_recente"] = agg.recentes / somme.recentes.clip(lower=1)
     qualite["part_ancienne"] = (agg.nombre - agg.recentes) / (somme.nombre - somme.recentes).clip(lower=1)
-    qualite["recent_contre_ancien"] = np.log((agg.recentes + .5) / (somme.recentes + 2)) - np.log(
-        (agg.nombre - agg.recentes + .5) / (somme.nombre - somme.recentes + 2))
+    qualite["recent_contre_ancien"] = np.log((agg.recentes + r["lissage_log"]) / (somme.recentes + 2)) - np.log(
+        (agg.nombre - agg.recentes + r["lissage_log"]) / (somme.nombre - somme.recentes + 2))
 
     t = offres[["row_id", *cles]].join(pd.concat([parts, qualite], axis=1), on=cles, validate="many_to_one")
     if not t.row_id.equals(offres.row_id):

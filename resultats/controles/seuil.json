@@ -1,0 +1,78 @@
+{
+  "seuil_fige_v2": 0.4374770003055628,
+  "positifs_reels_reserve": 1497,
+  "lignes": [
+    {
+      "configuration": "2 plis sur 3 (sans le pli 1)",
+      "utilisateurs_entrainement": 3400,
+      "facteur_iterations": 1.0,
+      "proba_moyenne": 0.32288057807436044,
+      "positifs_predits_seuil_fige": 1514,
+      "f1_seuil_fige": 0.8482231816672202,
+      "seuil_ideal": 0.3472092303101352,
+      "f1_seuil_ideal": 0.8496648579636131,
+      "log_loss": 0.23236917196515708,
+      "auc": 0.962755792415111
+    },
+    {
+      "configuration": "2 plis sur 3 (sans le pli 2)",
+      "utilisateurs_entrainement": 3400,
+      "facteur_iterations": 1.0,
+      "proba_moyenne": 0.32634044630929554,
+      "positifs_predits_seuil_fige": 1511,
+      "f1_seuil_fige": 0.8490691489361702,
+      "seuil_ideal": 0.356805073192602,
+      "f1_seuil_ideal": 0.8535964353914705,
+      "log_loss": 0.2282733051870714,
+      "auc": 0.9641658719815033
+    },
+    {
+      "configuration": "2 plis sur 3 (sans le pli 3)",
+      "utilisateurs_entrainement": 3400,
+      "facteur_iterations": 1.0,
+      "proba_moyenne": 0.32792034285727145,
+      "positifs_predits_seuil_fige": 1534,
+      "f1_seuil_fige": 0.8551633124381393,
+      "seuil_ideal": 0.43711268656150226,
+      "f1_seuil_ideal": 0.8556361239288068,
+      "log_loss": 0.22776550062711098,
+      "auc": 0.9640441945051164
+    },
+    {
+      "configuration": "5 100 utilisateurs",
+      "utilisateurs_entrainement": 5100,
+      "facteur_iterations": 1.0,
+      "proba_moyenne": 0.3258792866617144,
+      "positifs_predits_seuil_fige": 1517,
+      "f1_seuil_fige": 0.8520238885202389,
+      "seuil_ideal": 0.3359804395017808,
+      "f1_seuil_ideal": 0.8551637279596978,
+      "log_loss": 0.2280341168073735,
+      "auc": 0.9640895733080103
+    },
+    {
+      "configuration": "5 100 utilisateurs, itérations x0.75",
+      "utilisateurs_entrainement": 5100,
+      "facteur_iterations": 0.75,
+      "proba_moyenne": 0.32577612236154124,
+      "positifs_predits_seuil_fige": 1520,
+      "f1_seuil_fige": 0.8511766655618164,
+      "seuil_ideal": 0.333729989898197,
+      "f1_seuil_ideal": 0.8541797611565053,
+      "log_loss": 0.22924873775488505,
+      "auc": 0.9639109498828936
+    },
+    {
+      "configuration": "5 100 utilisateurs, itérations x1.5",
+      "utilisateurs_entrainement": 5100,
+      "facteur_iterations": 1.5,
+      "proba_moyenne": 0.32594276571749864,
+      "positifs_predits_seuil_fige": 1515,
+      "f1_seuil_fige": 0.851925630810093,
+      "seuil_ideal": 0.32032599827908076,
+      "f1_seuil_ideal": 0.8566958698372966,
+      "log_loss": 0.2271321852647537,
+      "auc": 0.9642314932896094
+    }
+  ]
+}

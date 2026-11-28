@@ -1,6 +1,9 @@
 """One pre-specified local OOF grid around the final four-family incumbent."""
 import argparse
-import fcntl
+try:
+    import fcntl  # verrou de campagne, disponible sous Linux/macOS seulement
+except ImportError:  # Windows : l'export et la validation n'en ont pas besoin
+    fcntl = None
 from itertools import permutations, product
 import json
 from pathlib import Path
@@ -27,7 +30,8 @@ def main():
     group.add_argument("--fine", action="store_true", help="scan the LightGBM/XGBoost split from 19 to 21 percent")
     args = parser.parse_args()
     with (ROOT / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         evaluate(args.fine, args.joint or args.joint_005, args.joint_005)
 
 

@@ -1,0 +1,416 @@
+{
+  "variables": "bloc intent (68 variables)",
+  "lignes": [
+    {
+      "famille": "Régression logistique",
+      "reglage": "C=0.01",
+      "seuil": 0.4002171754837036,
+      "f1": 0.8262181493071077,
+      "positifs_predits": 9307,
+      "positifs_reels": 8589,
+      "auc": 0.950108850978845,
+      "log_loss": 0.26896121244597787,
+      "proba_moyenne": 0.3369628600665505,
+      "f1_par_pli": [
+        0.8313972784600067,
+        0.8283233132932531,
+        0.8187691261475688
+      ],
+      "secondes": 1.2
+    },
+    {
+      "famille": "Régression logistique",
+      "reglage": "C=0.1",
+      "seuil": 0.3839645981788635,
+      "f1": 0.8342394319316543,
+      "positifs_predits": 9437,
+      "positifs_reels": 8589,
+      "auc": 0.9539425304807975,
+      "log_loss": 0.2557562932787733,
+      "proba_moyenne": 0.3369513893875333,
+      "f1_par_pli": [
+        0.8383055876050767,
+        0.8382279741164759,
+        0.8260283209710048
+      ],
+      "secondes": 1.8
+    },
+    {
+      "famille": "Régression logistique",
+      "reglage": "C=1.0",
+      "seuil": 0.40963152050971985,
+      "f1": 0.8355229771638004,
+      "positifs_predits": 9146,
+      "positifs_reels": 8589,
+      "auc": 0.954336114365704,
+      "log_loss": 0.2546399412807046,
+      "proba_moyenne": 0.33697623621030487,
+      "f1_par_pli": [
+        0.8380729340916695,
+        0.8413072776280324,
+        0.8270056691290156
+      ],
+      "secondes": 2.1,
+      "f1_reserve": 0.8363397835355855,
+      "retenu": true
+    },
+    {
+      "famille": "Régression logistique additive",
+      "reglage": "8 classes, C=0.1946 (Julien)",
+      "seuil": 0.3924449634382987,
+      "f1": 0.844882639628032,
+      "positifs_predits": 9262,
+      "positifs_reels": 8589,
+      "auc": 0.958643574750566,
+      "log_loss": 0.2429101520385821,
+      "proba_moyenne": 0.3365922594784557,
+      "f1_par_pli": [
+        0.8455906821963395,
+        0.8511207761793241,
+        0.8377963499914719
+      ],
+      "secondes": 14.3,
+      "f1_reserve": 0.844559585492228,
+      "retenu": true
+    },
+    {
+      "famille": "Naive Bayes gaussien",
+      "reglage": "défaut",
+      "seuil": 9.271967221780031e-11,
+      "f1": 0.7234933307370266,
+      "positifs_predits": 11953,
+      "positifs_reels": 8589,
+      "auc": 0.8644059333620057,
+      "log_loss": 2.8983617595028135,
+      "proba_moyenne": 0.2740175986764734,
+      "f1_par_pli": [
+        0.732703959419473,
+        0.7246376811594203,
+        0.7122994652406417
+      ],
+      "secondes": 0.8,
+      "f1_reserve": 0.7274787535410765,
+      "retenu": true
+    },
+    {
+      "famille": "k plus proches voisins",
+      "reglage": "k=25",
+      "seuil": 0.39718431032699836,
+      "f1": 0.7794425284106972,
+      "positifs_predits": 9098,
+      "positifs_reels": 8589,
+      "auc": 0.9207169455337667,
+      "log_loss": 0.3701543410311748,
+      "proba_moyenne": 0.31459847364348703,
+      "f1_par_pli": [
+        0.7843597919113945,
+        0.7856779229594434,
+        0.7681233933161954
+      ],
+      "secondes": 2.5,
+      "f1_reserve": 0.7862796833773087,
+      "retenu": true
+    },
+    {
+      "famille": "k plus proches voisins",
+      "reglage": "k=75",
+      "seuil": 0.3495519089045559,
+      "f1": 0.7752869248096106,
+      "positifs_predits": 10057,
+      "positifs_reels": 8589,
+      "auc": 0.92005140373869,
+      "log_loss": 0.3556808656714887,
+      "proba_moyenne": 0.3094181958360954,
+      "f1_par_pli": [
+        0.7793367346938775,
+        0.7793202489229296,
+        0.7669887014900933
+      ],
+      "secondes": 2.6
+    },
+    {
+      "famille": "k plus proches voisins",
+      "reglage": "k=200",
+      "seuil": 0.3844430835448181,
+      "f1": 0.7638270282460393,
+      "positifs_predits": 9148,
+      "positifs_reels": 8589,
+      "auc": 0.9133275100749866,
+      "log_loss": 0.36686410069364966,
+      "proba_moyenne": 0.303626217457713,
+      "f1_par_pli": [
+        0.7626380984265149,
+        0.7689470154258886,
+        0.7597861700293154
+      ],
+      "secondes": 4.2
+    },
+    {
+      "famille": "SVM à noyau RBF",
+      "reglage": "C=0.3",
+      "seuil": -0.22847889878316835,
+      "f1": 0.8236877523553163,
+      "positifs_predits": 9243,
+      "positifs_reels": 8589,
+      "auc": 0.9480642836443859,
+      "f1_par_pli": [
+        0.8271935699933021,
+        0.8291946308724832,
+        0.8145762711864407
+      ],
+      "secondes": 122.0
+    },
+    {
+      "famille": "SVM à noyau RBF",
+      "reglage": "C=1.0",
+      "seuil": -0.15114929161628987,
+      "f1": 0.8297994269340975,
+      "positifs_predits": 8861,
+      "positifs_reels": 8589,
+      "auc": 0.95141765896381,
+      "f1_par_pli": [
+        0.8286593707250342,
+        0.836724226363481,
+        0.8239179558491222
+      ],
+      "secondes": 103.1,
+      "f1_reserve": 0.8401065956029313,
+      "retenu": true
+    },
+    {
+      "famille": "SVM à noyau RBF",
+      "reglage": "C=3.0",
+      "seuil": -0.14855938648694816,
+      "f1": 0.8284341759121583,
+      "positifs_predits": 8897,
+      "positifs_reels": 8589,
+      "auc": 0.950523564158242,
+      "f1_par_pli": [
+        0.8299505372676105,
+        0.8337036404033499,
+        0.8215523215523216
+      ],
+      "secondes": 98.6
+    },
+    {
+      "famille": "Réseau de neurones (MLP)",
+      "reglage": "couches (64,), alpha=0.001",
+      "seuil": 0.395020455121994,
+      "f1": 0.8337865397688647,
+      "positifs_predits": 9063,
+      "positifs_reels": 8589,
+      "auc": 0.9534476719390144,
+      "log_loss": 0.25875924713891685,
+      "proba_moyenne": 0.3293388026074371,
+      "f1_par_pli": [
+        0.8373278939316675,
+        0.8361408882082695,
+        0.8279022403258656
+      ],
+      "secondes": 9.6,
+      "f1_reserve": 0.839344262295082,
+      "retenu": true
+    },
+    {
+      "famille": "Réseau de neurones (MLP)",
+      "reglage": "couches (64, 32), alpha=0.01",
+      "seuil": 0.37286049127578735,
+      "f1": 0.8327709243790452,
+      "positifs_predits": 9488,
+      "positifs_reels": 8589,
+      "auc": 0.9522387547763891,
+      "log_loss": 0.2621371244223717,
+      "proba_moyenne": 0.3361391515863254,
+      "f1_par_pli": [
+        0.8368118323746918,
+        0.8405179478773972,
+        0.8205737565778306
+      ],
+      "secondes": 10.0
+    },
+    {
+      "famille": "Random Forest",
+      "reglage": "feuille>=3",
+      "seuil": 0.4431766400266399,
+      "f1": 0.8149777251452095,
+      "positifs_predits": 9144,
+      "positifs_reels": 8589,
+      "auc": 0.9400995861033516,
+      "log_loss": 0.3030587960335893,
+      "proba_moyenne": 0.3371441932649195,
+      "f1_par_pli": [
+        0.8139573896997148,
+        0.8185197701926327,
+        0.8124359412367612
+      ],
+      "secondes": 15.7,
+      "f1_reserve": 0.804333552199606,
+      "retenu": true
+    },
+    {
+      "famille": "Random Forest",
+      "reglage": "feuille>=10",
+      "seuil": 0.41391874712522186,
+      "f1": 0.8086176727909011,
+      "positifs_predits": 9699,
+      "positifs_reels": 8589,
+      "auc": 0.9375034367806105,
+      "log_loss": 0.3104873321469119,
+      "proba_moyenne": 0.33695922932205935,
+      "f1_par_pli": [
+        0.8091279543602282,
+        0.8128884527314361,
+        0.8037754595131644
+      ],
+      "secondes": 14.5
+    },
+    {
+      "famille": "Random Forest",
+      "reglage": "feuille>=30",
+      "seuil": 0.3811224272991059,
+      "f1": 0.7961949301163841,
+      "positifs_predits": 10228,
+      "positifs_reels": 8589,
+      "auc": 0.9307379867723182,
+      "log_loss": 0.32749302601136593,
+      "proba_moyenne": 0.336900555529002,
+      "f1_par_pli": [
+        0.798347370093755,
+        0.8019077901430842,
+        0.7882579403272377
+      ],
+      "secondes": 13.4
+    },
+    {
+      "famille": "Extra Trees",
+      "reglage": "feuille>=3",
+      "seuil": 0.4044666666666669,
+      "f1": 0.8239514348785872,
+      "positifs_predits": 9531,
+      "positifs_reels": 8589,
+      "auc": 0.9456017707409033,
+      "log_loss": 0.28253087043360187,
+      "proba_moyenne": 0.3373688055915763,
+      "f1_par_pli": [
+        0.8288585076593642,
+        0.827154391168232,
+        0.8157190635451504
+      ],
+      "secondes": 46.7,
+      "f1_reserve": 0.8237560192616372,
+      "retenu": true
+    },
+    {
+      "famille": "Extra Trees",
+      "reglage": "feuille>=10",
+      "seuil": 0.429391658049553,
+      "f1": 0.8217347734105334,
+      "positifs_predits": 9373,
+      "positifs_reels": 8589,
+      "auc": 0.94543186546424,
+      "log_loss": 0.28362094669266275,
+      "proba_moyenne": 0.33692971763018087,
+      "f1_par_pli": [
+        0.8234120385766545,
+        0.8284142071035517,
+        0.8133086876155268
+      ],
+      "secondes": 42.2
+    },
+    {
+      "famille": "HistGradientBoosting",
+      "reglage": "paramètres de Julien",
+      "seuil": 0.428606674546741,
+      "f1": 0.8467211254821875,
+      "positifs_predits": 9039,
+      "positifs_reels": 8589,
+      "auc": 0.9592640937299635,
+      "log_loss": 0.24269485544767225,
+      "proba_moyenne": 0.336799581157811,
+      "f1_par_pli": [
+        0.8471894984853585,
+        0.8522650439486139,
+        0.8405545927209706
+      ],
+      "secondes": 5.5,
+      "f1_reserve": 0.8459770114942529,
+      "retenu": true
+    },
+    {
+      "famille": "LightGBM",
+      "reglage": "paramètres de Julien",
+      "seuil": 0.43408744077969136,
+      "f1": 0.8438140806561859,
+      "positifs_predits": 8967,
+      "positifs_reels": 8589,
+      "auc": 0.9584757899765752,
+      "log_loss": 0.24455465393292655,
+      "proba_moyenne": 0.3366567151269791,
+      "f1_par_pli": [
+        0.8437394532568343,
+        0.8482993197278912,
+        0.839304347826087
+      ],
+      "secondes": 2.7,
+      "f1_reserve": 0.840827042993108,
+      "retenu": true
+    },
+    {
+      "famille": "XGBoost",
+      "reglage": "paramètres de Julien",
+      "seuil": 0.46332380175590515,
+      "f1": 0.8436902762494932,
+      "positifs_predits": 8678,
+      "positifs_reels": 8589,
+      "auc": 0.9587553107834534,
+      "log_loss": 0.24294124623477945,
+      "proba_moyenne": 0.3366451162325878,
+      "f1_par_pli": [
+        0.8436002737850787,
+        0.8474166234663902,
+        0.8399574166075231
+      ],
+      "secondes": 5.8,
+      "f1_reserve": 0.8458950201884253,
+      "retenu": true
+    },
+    {
+      "famille": "Mélange V1 de l'équipe",
+      "reglage": "4 modèles",
+      "seuil": 0.436709806910852,
+      "f1": 0.8488551361845487,
+      "positifs_predits": 8924,
+      "positifs_reels": 8589,
+      "auc": 0.9601755828537228,
+      "log_loss": 0.23946361011372902,
+      "proba_moyenne": 0.33673815095009546,
+      "f1_par_pli": [
+        0.8472339705633565,
+        0.8540282745699199,
+        0.8452277089513174
+      ],
+      "retenu": true,
+      "f1_kaggle_public": 0.84589,
+      "f1_reserve": 0.849351513136016
+    },
+    {
+      "famille": "Mélange V2 de l'équipe",
+      "reglage": "4 modèles x 2 vues",
+      "seuil": 0.411070413910535,
+      "f1": 0.8491065892565244,
+      "positifs_predits": 9152,
+      "positifs_reels": 8589,
+      "auc": 0.9610346893651883,
+      "log_loss": 0.2366633051438776,
+      "proba_moyenne": 0.33639567432284495,
+      "f1_par_pli": [
+        0.8488196885986942,
+        0.8549848942598187,
+        0.8433734939759037
+      ],
+      "retenu": true,
+      "f1_kaggle_public": 0.84992,
+      "f1_reserve": 0.8520238885202389
+    }
+  ]
+}

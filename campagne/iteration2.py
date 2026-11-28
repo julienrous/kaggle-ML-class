@@ -1,6 +1,9 @@
 """Group-validated, resumable adaptive Kaggle campaign. Run from the project directory."""
 import argparse
-import fcntl
+try:
+    import fcntl  # verrou de campagne, disponible sous Linux/macOS seulement
+except ImportError:  # Windows : l'export et la validation n'en ont pas besoin
+    fcntl = None
 import json
 from itertools import count
 import random
@@ -131,7 +134,8 @@ def main():
     root = args.runs
     root.mkdir(exist_ok=True, parents=True)
     lock = (root / ".lock").open("a")
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    if fcntl is not None:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     data, extra, names = load_data()
     signature = dict(data=str(data["key"]), code=fingerprint([Path(i) for i in
                      ("iteration2.py", "iteration2_features.py", "iteration2_experts.py", "experiments.py", "iteration2_ensemble.py")]), population=args.population)

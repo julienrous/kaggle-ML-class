@@ -1,0 +1,906 @@
+{
+  "familles": {
+    "base": "Profil, concert et offre bruts (âge, budget, prix, visites, wishlist…)",
+    "offer": "Offre retravaillée : prix total, prix/budget, distance, voyage près de la date",
+    "relative": "Rangs parmi les 5 offres de la personne (visites, wishlist, prix, distance)",
+    "music": "Écoutes de l'artiste (volume, part, recherches, sauvegardes, récence, genre)",
+    "musicrel": "Rangs des écoutes parmi les 5 artistes de la personne",
+    "listen": "Intention d'écoute : morceaux finis/sautés, jours distincts, écoutes pondérées",
+    "catalog": "Position de l'artiste dans tout le catalogue écouté",
+    "peer": "Écart aux autres offres de la personne",
+    "context": "Contexte : dates signées, genre déclaré",
+    "v2": "Variables V2 : parts d'écoute récentes, budget par tranche, qualité d'écoute"
+  },
+  "lignes": [
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base"
+      ],
+      "nb_variables": 20,
+      "seuil": 0.26111891428508444,
+      "f1": 0.5399784316746264,
+      "positifs_predits": 17375,
+      "positifs_reels": 8589,
+      "auc": 0.6695715246894084,
+      "log_loss": 0.5970505687434504,
+      "proba_moyenne": 0.33690498329170077,
+      "f1_par_pli": [
+        0.5448613376835236,
+        0.5434707706443092,
+        0.53164265129683
+      ],
+      "f1_reserve": 0.5462355867058557,
+      "secondes": 5.8
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer"
+      ],
+      "nb_variables": 31,
+      "seuil": 0.31631001980271245,
+      "f1": 0.5891600756950847,
+      "positifs_predits": 12020,
+      "positifs_reels": 8589,
+      "auc": 0.7465388456571407,
+      "log_loss": 0.5450955383832888,
+      "proba_moyenne": 0.3371452558434711,
+      "f1_par_pli": [
+        0.5946887244231607,
+        0.5920369301788806,
+        0.5806071323312703
+      ],
+      "f1_reserve": 0.5839170636032502,
+      "secondes": 5.0
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative"
+      ],
+      "nb_variables": 35,
+      "seuil": 0.30371967349920065,
+      "f1": 0.5897074042713332,
+      "positifs_predits": 12669,
+      "positifs_reels": 8589,
+      "auc": 0.7462800410598165,
+      "log_loss": 0.5454879140117692,
+      "proba_moyenne": 0.3370935272463646,
+      "f1_par_pli": [
+        0.5956907477820025,
+        0.5911316268009512,
+        0.5821917808219178
+      ],
+      "f1_reserve": 0.5867388362652233,
+      "secondes": 6.3
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music"
+      ],
+      "nb_variables": 48,
+      "seuil": 0.41597340908673514,
+      "f1": 0.8458684654300168,
+      "positifs_predits": 9201,
+      "positifs_reels": 8589,
+      "auc": 0.9588094421219776,
+      "log_loss": 0.24475873063554043,
+      "proba_moyenne": 0.3370647072068302,
+      "f1_par_pli": [
+        0.8477681545636242,
+        0.8504016064257028,
+        0.8392426850258176
+      ],
+      "f1_reserve": 0.8472041612483745,
+      "secondes": 7.2
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel"
+      ],
+      "nb_variables": 51,
+      "seuil": 0.45218496331558156,
+      "f1": 0.844976789500831,
+      "positifs_predits": 8860,
+      "positifs_reels": 8589,
+      "auc": 0.9583399676495287,
+      "log_loss": 0.245909389354141,
+      "proba_moyenne": 0.33714471434509274,
+      "f1_par_pli": [
+        0.8459326906815491,
+        0.8490243067442657,
+        0.839831401475237
+      ],
+      "f1_reserve": 0.8431893687707641,
+      "secondes": 9.1
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen"
+      ],
+      "nb_variables": 71,
+      "seuil": 0.42779207665954266,
+      "f1": 0.8452266425216456,
+      "positifs_predits": 9082,
+      "positifs_reels": 8589,
+      "auc": 0.9589505416090853,
+      "log_loss": 0.24345349073450745,
+      "proba_moyenne": 0.3368909720963778,
+      "f1_par_pli": [
+        0.8463729267884068,
+        0.8494859261756278,
+        0.8396602530767897
+      ],
+      "f1_reserve": 0.8435239973701513,
+      "secondes": 12.7
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog"
+      ],
+      "nb_variables": 77,
+      "seuil": 0.4238129926600474,
+      "f1": 0.8425868398757413,
+      "positifs_predits": 9116,
+      "positifs_reels": 8589,
+      "auc": 0.958484309853386,
+      "log_loss": 0.24462520809622285,
+      "proba_moyenne": 0.33678670854926324,
+      "f1_par_pli": [
+        0.8425289283917491,
+        0.8504043126684636,
+        0.834653806407165
+      ],
+      "f1_reserve": 0.838688524590164,
+      "secondes": 9.3
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog",
+        "peer"
+      ],
+      "nb_variables": 86,
+      "seuil": 0.41568876409362476,
+      "f1": 0.8433775579042051,
+      "positifs_predits": 9199,
+      "positifs_reels": 8589,
+      "auc": 0.958476581722703,
+      "log_loss": 0.24474161375569606,
+      "proba_moyenne": 0.3372498972426446,
+      "f1_par_pli": [
+        0.8436303080766029,
+        0.8514718250630782,
+        0.8348749571771155
+      ],
+      "f1_reserve": 0.8437194127243067,
+      "secondes": 9.5
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog",
+        "peer",
+        "context"
+      ],
+      "nb_variables": 100,
+      "seuil": 0.4236491588392759,
+      "f1": 0.8431815614054909,
+      "positifs_predits": 9113,
+      "positifs_reels": 8589,
+      "auc": 0.9585039761387271,
+      "log_loss": 0.24468234181503296,
+      "proba_moyenne": 0.33724640554532453,
+      "f1_par_pli": [
+        0.8433573462891607,
+        0.8507840161861406,
+        0.8352292312995518
+      ],
+      "f1_reserve": 0.8392798690671031,
+      "secondes": 11.6
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog",
+        "peer",
+        "context",
+        "v2"
+      ],
+      "nb_variables": 123,
+      "seuil": 0.40081424325735665,
+      "f1": 0.8459556352229443,
+      "positifs_predits": 9263,
+      "positifs_reels": 8589,
+      "auc": 0.9600961569476008,
+      "log_loss": 0.23937105718340076,
+      "proba_moyenne": 0.3371003555888586,
+      "f1_par_pli": [
+        0.8467032054476,
+        0.8505094371137465,
+        0.840520191649555
+      ],
+      "f1_reserve": 0.8513951979234263,
+      "secondes": 13.9
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "base",
+      "seuil": 0.4456994605080623,
+      "f1": 0.8423343451119638,
+      "positifs_predits": 8872,
+      "positifs_reels": 8589,
+      "auc": 0.9582548755950308,
+      "log_loss": 0.24456048050234794,
+      "proba_moyenne": 0.3369015880636951,
+      "f1_par_pli": [
+        0.8413722826086957,
+        0.8469422617014007,
+        0.8386081482776709
+      ],
+      "secondes": 8.1
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "offer",
+      "seuil": 0.4147489922512489,
+      "f1": 0.8461104211358248,
+      "positifs_predits": 9125,
+      "positifs_reels": 8589,
+      "auc": 0.9589515880909237,
+      "log_loss": 0.24293138136991552,
+      "proba_moyenne": 0.336623276160924,
+      "f1_par_pli": [
+        0.8495723629045783,
+        0.8501683501683501,
+        0.8384099122354156
+      ],
+      "secondes": 7.2
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "relative",
+      "seuil": 0.43111747328854905,
+      "f1": 0.846512686312436,
+      "positifs_predits": 8989,
+      "positifs_reels": 8589,
+      "auc": 0.9601107009797324,
+      "log_loss": 0.2393319182074138,
+      "proba_moyenne": 0.337072339166974,
+      "f1_par_pli": [
+        0.8458298230834035,
+        0.8525369081961649,
+        0.8410434782608696
+      ],
+      "secondes": 8.9
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "music",
+      "seuil": 0.3946918696966269,
+      "f1": 0.8473269649740238,
+      "positifs_predits": 9312,
+      "positifs_reels": 8589,
+      "auc": 0.9599909717533279,
+      "log_loss": 0.23974104769291893,
+      "proba_moyenne": 0.336796693405478,
+      "f1_par_pli": [
+        0.8472498343273691,
+        0.852671882803396,
+        0.8419255718675316
+      ],
+      "secondes": 9.1
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "musicrel",
+      "seuil": 0.40809475198886846,
+      "f1": 0.8463096309630963,
+      "positifs_predits": 9187,
+      "positifs_reels": 8589,
+      "auc": 0.9600670172477211,
+      "log_loss": 0.23941743927311238,
+      "proba_moyenne": 0.3367974590645447,
+      "f1_par_pli": [
+        0.8470509830056647,
+        0.8511924756466241,
+        0.8405498281786942
+      ],
+      "secondes": 7.6
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "listen",
+      "seuil": 0.4069551947374627,
+      "f1": 0.8457258472432979,
+      "positifs_predits": 9204,
+      "positifs_reels": 8589,
+      "auc": 0.959256875070702,
+      "log_loss": 0.24201965104091358,
+      "proba_moyenne": 0.3370613697215177,
+      "f1_par_pli": [
+        0.846474412402067,
+        0.8497739072182214,
+        0.8408037094281299
+      ],
+      "secondes": 10.0
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "catalog",
+      "seuil": 0.4337818355611872,
+      "f1": 0.8452021209875136,
+      "positifs_predits": 8950,
+      "positifs_reels": 8589,
+      "auc": 0.9600189307187645,
+      "log_loss": 0.23957747457696524,
+      "proba_moyenne": 0.3371182049488373,
+      "f1_par_pli": [
+        0.8456081081081082,
+        0.8497109826589595,
+        0.8401603625588286
+      ],
+      "secondes": 9.0
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "peer",
+      "seuil": 0.4134457405982768,
+      "f1": 0.8465053308512439,
+      "positifs_predits": 9138,
+      "positifs_reels": 8589,
+      "auc": 0.960232268434103,
+      "log_loss": 0.23892944498664306,
+      "proba_moyenne": 0.33691756740037154,
+      "f1_par_pli": [
+        0.8473499414813577,
+        0.8510924369747899,
+        0.8409247757073844
+      ],
+      "secondes": 7.9
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "context",
+      "seuil": 0.3942712052751997,
+      "f1": 0.8463942844384907,
+      "positifs_predits": 9327,
+      "positifs_reels": 8589,
+      "auc": 0.9600764114876471,
+      "log_loss": 0.23938293944859715,
+      "proba_moyenne": 0.3370198819431065,
+      "f1_par_pli": [
+        0.8480238134612205,
+        0.8512410461435949,
+        0.8397545175588135
+      ],
+      "secondes": 8.7
+    },
+    {
+      "modele": "HistGradientBoosting (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "v2",
+      "seuil": 0.4236491588392759,
+      "f1": 0.8431815614054909,
+      "positifs_predits": 9113,
+      "positifs_reels": 8589,
+      "auc": 0.9585039761387271,
+      "log_loss": 0.24468234181503296,
+      "proba_moyenne": 0.33724640554532453,
+      "f1_par_pli": [
+        0.8433573462891607,
+        0.8507840161861406,
+        0.8352292312995518
+      ],
+      "secondes": 6.5
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base"
+      ],
+      "nb_variables": 20,
+      "seuil": 0.27699459540138843,
+      "f1": 0.5360269360269361,
+      "positifs_predits": 16656,
+      "positifs_reels": 8589,
+      "auc": 0.65950764998534,
+      "log_loss": 0.6019848741302043,
+      "proba_moyenne": 0.3368040424009921,
+      "f1_par_pli": [
+        0.5367923384652685,
+        0.5410048240969526,
+        0.5303048134635754
+      ],
+      "f1_reserve": 0.5459558823529411,
+      "secondes": 3.7
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer"
+      ],
+      "nb_variables": 31,
+      "seuil": 0.2871572905351529,
+      "f1": 0.5883638350177547,
+      "positifs_predits": 13377,
+      "positifs_reels": 8589,
+      "auc": 0.7444531212935309,
+      "log_loss": 0.5464891375922543,
+      "proba_moyenne": 0.3367212518280466,
+      "f1_par_pli": [
+        0.5941434044882321,
+        0.5904478419699635,
+        0.5804320902710884
+      ],
+      "f1_reserve": 0.590516112129945,
+      "secondes": 7.8
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative"
+      ],
+      "nb_variables": 35,
+      "seuil": 0.2995311677164645,
+      "f1": 0.5886668234187632,
+      "positifs_predits": 12676,
+      "positifs_reels": 8589,
+      "auc": 0.7437066630441872,
+      "log_loss": 0.5471314819338574,
+      "proba_moyenne": 0.336824441718429,
+      "f1_par_pli": [
+        0.5911079745942132,
+        0.5914591737376548,
+        0.5833214132456015
+      ],
+      "f1_reserve": 0.5896047644829453,
+      "secondes": 8.4
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music"
+      ],
+      "nb_variables": 48,
+      "seuil": 0.4275725395583886,
+      "f1": 0.8416248288452761,
+      "positifs_predits": 8939,
+      "positifs_reels": 8589,
+      "auc": 0.9568274537129895,
+      "log_loss": 0.247785305035442,
+      "proba_moyenne": 0.33693164959183786,
+      "f1_par_pli": [
+        0.8405501782985226,
+        0.8473711077080143,
+        0.8368622006247831
+      ],
+      "f1_reserve": 0.8438120450033091,
+      "secondes": 12.6
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel"
+      ],
+      "nb_variables": 51,
+      "seuil": 0.41611308224079774,
+      "f1": 0.842159032862251,
+      "positifs_predits": 9030,
+      "positifs_reels": 8589,
+      "auc": 0.9567675701667278,
+      "log_loss": 0.24796305653000916,
+      "proba_moyenne": 0.33698010354050717,
+      "f1_par_pli": [
+        0.8412162162162162,
+        0.8487508440243079,
+        0.8363636363636363
+      ],
+      "f1_reserve": 0.8454963839579224,
+      "secondes": 15.4
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen"
+      ],
+      "nb_variables": 71,
+      "seuil": 0.3958817377952101,
+      "f1": 0.8447058823529412,
+      "positifs_predits": 9261,
+      "positifs_reels": 8589,
+      "auc": 0.9586050063870162,
+      "log_loss": 0.2430386493541806,
+      "proba_moyenne": 0.33661296817047953,
+      "f1_par_pli": [
+        0.8458852867830424,
+        0.8503937007874016,
+        0.837708830548926
+      ],
+      "f1_reserve": 0.8448051948051948,
+      "secondes": 20.4
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog"
+      ],
+      "nb_variables": 77,
+      "seuil": 0.3894916020954647,
+      "f1": 0.8445561139028476,
+      "positifs_predits": 9321,
+      "positifs_reels": 8589,
+      "auc": 0.958362374064947,
+      "log_loss": 0.24372621610065057,
+      "proba_moyenne": 0.3367500200227464,
+      "f1_par_pli": [
+        0.8467661691542289,
+        0.8507164278573809,
+        0.8359986389928548
+      ],
+      "f1_reserve": 0.8419689119170984,
+      "secondes": 24.4
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog",
+        "peer"
+      ],
+      "nb_variables": 86,
+      "seuil": 0.39317733513432807,
+      "f1": 0.8429955749733938,
+      "positifs_predits": 9264,
+      "positifs_reels": 8589,
+      "auc": 0.9580815520405197,
+      "log_loss": 0.24457577884638423,
+      "proba_moyenne": 0.3367310394879024,
+      "f1_par_pli": [
+        0.8450233800935204,
+        0.8498083013835639,
+        0.8339584043641323
+      ],
+      "f1_reserve": 0.8431626701231367,
+      "secondes": 27.5
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog",
+        "peer",
+        "context"
+      ],
+      "nb_variables": 100,
+      "seuil": 0.40752743185135076,
+      "f1": 0.8428579471876584,
+      "positifs_predits": 9172,
+      "positifs_reels": 8589,
+      "auc": 0.9580256065706502,
+      "log_loss": 0.24478064392610843,
+      "proba_moyenne": 0.33679312161141,
+      "f1_par_pli": [
+        0.84375,
+        0.849824208940231,
+        0.8348183687457162
+      ],
+      "f1_reserve": 0.8454011741682974,
+      "secondes": 30.7
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "ajout",
+      "familles": [
+        "base",
+        "offer",
+        "relative",
+        "music",
+        "musicrel",
+        "listen",
+        "catalog",
+        "peer",
+        "context",
+        "v2"
+      ],
+      "nb_variables": 123,
+      "seuil": 0.3771137735710003,
+      "f1": 0.8432540787348961,
+      "positifs_predits": 9370,
+      "positifs_reels": 8589,
+      "auc": 0.958209401828296,
+      "log_loss": 0.2448880745970384,
+      "proba_moyenne": 0.3365733413593494,
+      "f1_par_pli": [
+        0.8469303326162502,
+        0.8478621146834604,
+        0.8347500850051003
+      ],
+      "f1_reserve": 0.8473701193933527,
+      "secondes": 41.7
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "base",
+      "seuil": 0.42541919946029155,
+      "f1": 0.839102710088818,
+      "positifs_predits": 8975,
+      "positifs_reels": 8589,
+      "auc": 0.9564092327540085,
+      "log_loss": 0.2496625027670117,
+      "proba_moyenne": 0.33621949951023755,
+      "f1_par_pli": [
+        0.841465473577579,
+        0.8449889399353412,
+        0.8306731436502429
+      ],
+      "secondes": 24.6
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "offer",
+      "seuil": 0.39594916395169316,
+      "f1": 0.8387350005607267,
+      "positifs_predits": 9245,
+      "positifs_reels": 8589,
+      "auc": 0.9559524709704733,
+      "log_loss": 0.2508549142259085,
+      "proba_moyenne": 0.3366198870930873,
+      "f1_par_pli": [
+        0.8428428428428428,
+        0.8425446652195692,
+        0.8306272432062896
+      ],
+      "secondes": 24.6
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "relative",
+      "seuil": 0.3890047099916351,
+      "f1": 0.844003808883661,
+      "positifs_predits": 9264,
+      "positifs_reels": 8589,
+      "auc": 0.9584213625938468,
+      "log_loss": 0.24422911878051248,
+      "proba_moyenne": 0.3365874873177359,
+      "f1_par_pli": [
+        0.8483940755533367,
+        0.8483333333333334,
+        0.8350444900752909
+      ],
+      "secondes": 24.1
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "music",
+      "seuil": 0.43145071857924233,
+      "f1": 0.8429714285714286,
+      "positifs_predits": 8911,
+      "positifs_reels": 8589,
+      "auc": 0.9582881908951413,
+      "log_loss": 0.2445508584320944,
+      "proba_moyenne": 0.33662025551827224,
+      "f1_par_pli": [
+        0.8440896739130435,
+        0.8472269479414767,
+        0.8374607603767004
+      ],
+      "secondes": 23.0
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "musicrel",
+      "seuil": 0.42252118680350487,
+      "f1": 0.8435668354862573,
+      "positifs_predits": 8984,
+      "positifs_reels": 8589,
+      "auc": 0.9583799026357428,
+      "log_loss": 0.2443238183052428,
+      "proba_moyenne": 0.3365308138251363,
+      "f1_par_pli": [
+        0.8455422094400271,
+        0.8477045570049128,
+        0.8372981420385484
+      ],
+      "secondes": 26.2
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "listen",
+      "seuil": 0.41907963564900846,
+      "f1": 0.8419437340153453,
+      "positifs_predits": 9006,
+      "positifs_reels": 8589,
+      "auc": 0.9574886994247289,
+      "log_loss": 0.24656602855920087,
+      "proba_moyenne": 0.3368900387801529,
+      "f1_par_pli": [
+        0.8430842069665201,
+        0.8469474040250295,
+        0.8356449375866851
+      ],
+      "secondes": 22.9
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "catalog",
+      "seuil": 0.36827732109997147,
+      "f1": 0.8436597823673107,
+      "positifs_predits": 9423,
+      "positifs_reels": 8589,
+      "auc": 0.958394298645772,
+      "log_loss": 0.2442550543081243,
+      "proba_moyenne": 0.33647814265515424,
+      "f1_par_pli": [
+        0.8470315859103688,
+        0.8479338842975207,
+        0.8358410819949281
+      ],
+      "secondes": 23.5
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "peer",
+      "seuil": 0.3841358272371141,
+      "f1": 0.84451389664025,
+      "positifs_predits": 9329,
+      "positifs_reels": 8589,
+      "auc": 0.9585255494995237,
+      "log_loss": 0.24382875811554602,
+      "proba_moyenne": 0.3365587892195182,
+      "f1_par_pli": [
+        0.8477106834771069,
+        0.8498423759747802,
+        0.8357496162374212
+      ],
+      "secondes": 24.3
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "context",
+      "seuil": 0.4165449240194099,
+      "f1": 0.843185038254463,
+      "positifs_predits": 9056,
+      "positifs_reels": 8589,
+      "auc": 0.9582974233434669,
+      "log_loss": 0.24456146738306186,
+      "proba_moyenne": 0.33649441632098737,
+      "f1_par_pli": [
+        0.8449612403100775,
+        0.8486486486486486,
+        0.8357796580901399
+      ],
+      "secondes": 26.0
+    },
+    {
+      "modele": "Régression logistique additive (paramètres de Julien)",
+      "type": "retrait",
+      "famille_retiree": "v2",
+      "seuil": 0.40752743185135076,
+      "f1": 0.8428579471876584,
+      "positifs_predits": 9172,
+      "positifs_reels": 8589,
+      "auc": 0.9580256065706502,
+      "log_loss": 0.24478064392610843,
+      "proba_moyenne": 0.33679312161141,
+      "f1_par_pli": [
+        0.84375,
+        0.849824208940231,
+        0.8348183687457162
+      ],
+      "secondes": 21.8
+    }
+  ]
+}

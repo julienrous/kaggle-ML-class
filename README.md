@@ -1,5 +1,13 @@
 # Prédire l’achat d’un billet de concert · V2 du groupe
 
+> **Branche PE : contrôles complémentaires.** La V2 a obtenu **0,84992 sur Kaggle**, ce qui la place 3e sur 12 équipes. Cette branche reprend le code de Julien sans changer la soumission et ajoute :
+>
+> - **Exécution sous Windows** : `fcntl`, qui n'existe que sous Linux et macOS, est devenu facultatif dans `iteration2.py` et `iteration2_local_weights.py`. `v2.py` tourne maintenant sous Windows.
+> - **Reproductibilité** : sous Windows avec Python 3.13 et les versions de `requirements.txt`, `v2.py export` donne 6 932 achats au lieu de 6 936, et 34 lignes sur 20 000 diffèrent. L'écart vient de la plateforme (opérations en virgule flottante des modèles de boosting). Pour obtenir le CSV identique octet pour octet, il faut exécuter le code sous Linux. Attention aussi : avec `core.autocrlf=true`, git convertit les fins de ligne des CSV au format Windows à l'extraction, ce qui change leur SHA-256 sans changer leur contenu.
+> - **`analyses/controles.py`** : évaluation sur les 900 utilisateurs réservés, sensibilité du seuil, du nombre d'arbres et des constantes de `ecoutes_v2.py` (rendues réglables, valeurs par défaut inchangées et vérifiées identiques), ablation par famille de variables et comparaison de 11 classifieurs, dont SVM, kNN, Random Forest et MLP. Résultats : [resultats/controles/CONTROLES.md](resultats/controles/CONTROLES.md).
+>
+> Commande : `python analyses/controles.py --data /chemin/vers/donnees --cache work`. Durée : environ 30 minutes sur CPU, dont 5 pour la SVM.
+
 Le fichier à déposer sur Kaggle est [test_v2.csv](resultats/test_v2.csv). Il contient une décision d’achat pour chacune des 20 000 offres du test, dont 6 936 achats prédits. Par rapport au fichier V1 `test_maximum.csv`, 151 offres passent de 0 à 1 et 125 de 1 à 0. La V1 a obtenu **0,84589 sur Kaggle** d’après le résultat communiqué par le groupe. Les scores de la V2 ci-dessous proviennent de la validation locale.
 
 ## Ce qui change dans la prédiction

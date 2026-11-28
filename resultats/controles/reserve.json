@@ -1,0 +1,56 @@
+{
+  "utilisateurs": 900,
+  "offres": 4500,
+  "versions": {
+    "V1": {
+      "f1_hors_pli_developpement": 0.8490620159485973,
+      "f1_reserve_seuil_fige": 0.849351513136016,
+      "ic95_reserve": [
+        0.8356067613056607,
+        0.8629267484839837
+      ],
+      "ecart_reserve_moins_hors_pli": 0.0002894971874186636,
+      "f1_kaggle_public": 0.84589,
+      "detail_seuil_fige": {
+        "seuil": 0.4458955780795002,
+        "f1": 0.849351513136016,
+        "positifs_predits": 1510,
+        "positifs_reels": 1497,
+        "auc": 0.9623306998056497,
+        "log_loss": 0.2329823270333808,
+        "proba_moyenne": 0.3271577954211439
+      },
+      "seuil_ideal_a_posteriori": 0.4449349181031482,
+      "f1_seuil_ideal_a_posteriori": 0.8502158751245433
+    },
+    "V2": {
+      "f1_hors_pli_developpement": 0.8494918351033459,
+      "f1_reserve_seuil_fige": 0.8520238885202389,
+      "ic95_reserve": [
+        0.8385129334111399,
+        0.8650591226972464
+      ],
+      "ecart_reserve_moins_hors_pli": 0.0025320534168929987,
+      "f1_kaggle_public": 0.84992,
+      "detail_seuil_fige": {
+        "seuil": 0.4374770003055628,
+        "f1": 0.8520238885202389,
+        "positifs_predits": 1517,
+        "positifs_reels": 1497,
+        "auc": 0.9640895733080103,
+        "log_loss": 0.2280341168073735,
+        "proba_moyenne": 0.3258792866617144
+      },
+      "seuil_ideal_a_posteriori": 0.3359804395017808,
+      "f1_seuil_ideal_a_posteriori": 0.8551637279596978
+    }
+  },
+  "gain_v2": {
+    "f1": 0.002672375384222936,
+    "ic95": [
+      -0.002327514185798596,
+      0.007766092991921347
+    ],
+    "part_tirages_positifs": 0.8505
+  }
+}

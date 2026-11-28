@@ -1,0 +1,102 @@
+{
+  "lignes": [
+    {
+      "variante": "Constantes de Julien",
+      "reglages": {},
+      "f1_hors_pli": 0.8491065892565244,
+      "seuil": 0.411070413910535,
+      "log_loss_hors_pli": 0.2366633051438776,
+      "f1_reserve": 0.8508829300196207,
+      "secondes": 161
+    },
+    {
+      "variante": "Pseudo-comptes divisés par 2",
+      "reglages": {
+        "prior_duree": 0.42,
+        "prior_finies": 0.1,
+        "prior_sauts": 0.075,
+        "prior_recherche": 0.3,
+        "prior_sauvee": 0.1
+      },
+      "f1_hors_pli": 0.8489553602009362,
+      "seuil": 0.43646068195837273,
+      "log_loss_hors_pli": 0.23665463858622757,
+      "f1_reserve": 0.8517412935323383,
+      "secondes": 126
+    },
+    {
+      "variante": "Pseudo-comptes multipliés par 2",
+      "reglages": {
+        "prior_duree": 1.68,
+        "prior_finies": 0.4,
+        "prior_sauts": 0.3,
+        "prior_recherche": 1.2,
+        "prior_sauvee": 0.4
+      },
+      "f1_hors_pli": 0.8490491058756742,
+      "seuil": 0.42536333289407224,
+      "log_loss_hors_pli": 0.23644249825929267,
+      "f1_reserve": 0.8533685601056803,
+      "secondes": 122
+    },
+    {
+      "variante": "Pseudo-comptes nuls",
+      "reglages": {
+        "prior_duree": 0.0,
+        "prior_finies": 0.0,
+        "prior_sauts": 0.0,
+        "prior_recherche": 0.0,
+        "prior_sauvee": 0.0
+      },
+      "f1_hors_pli": 0.8489381137245947,
+      "seuil": 0.4374365622915044,
+      "log_loss_hors_pli": 0.2366919328371354,
+      "f1_reserve": 0.8533510285335103,
+      "secondes": 140
+    },
+    {
+      "variante": "Saut sous 20 % du morceau",
+      "reglages": {
+        "seuil_saut": 0.2
+      },
+      "f1_hors_pli": 0.8489992544589092,
+      "seuil": 0.4456225589773768,
+      "log_loss_hors_pli": 0.2366404489115563,
+      "f1_reserve": 0.8521855188521855,
+      "secondes": 133
+    },
+    {
+      "variante": "Saut sous 40 % du morceau",
+      "reglages": {
+        "seuil_saut": 0.4
+      },
+      "f1_hors_pli": 0.8495312142693803,
+      "seuil": 0.4396661808340981,
+      "log_loss_hors_pli": 0.2366760879120722,
+      "f1_reserve": 0.8521103356596876,
+      "secondes": 108
+    },
+    {
+      "variante": "Récent = 7 jours",
+      "reglages": {
+        "jours_recents": 7
+      },
+      "f1_hors_pli": 0.8483898067768132,
+      "seuil": 0.3990168302202365,
+      "log_loss_hors_pli": 0.23864646409910786,
+      "f1_reserve": 0.8474025974025974,
+      "secondes": 103
+    },
+    {
+      "variante": "Récent = 30 jours",
+      "reglages": {
+        "jours_recents": 30
+      },
+      "f1_hors_pli": 0.8470203897713191,
+      "seuil": 0.4083304065975558,
+      "log_loss_hors_pli": 0.23899385475445276,
+      "f1_reserve": 0.8461788617886179,
+      "secondes": 105
+    }
+  ]
+}

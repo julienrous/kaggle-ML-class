@@ -1,0 +1,14 @@
+# Données Kaggle (lourdes, non versionnées)
+music_app.json
+train.csv
+test.csv
+sample_submission.csv
+data/
+
+# Énoncé du cours
+Kaggle_Challenge_M2
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/

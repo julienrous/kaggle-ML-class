@@ -1,0 +1,50 @@
+{
+  "model": "blend",
+  "block": "oof",
+  "params": {
+    "members": {
+      "efb5b5a5ca52": 0.1975,
+      "eb6a4a0aa4a0": 0.2035,
+      "cdb478cfe91b": 0.1995,
+      "7c2a1c464a80": 0.3995
+    }
+  },
+  "id": "5288009ae1b0",
+  "stage": 1325,
+  "local_center": "45473098a0ed",
+  "f1_oof": 0.8489786550378701,
+  "threshold": 0.4466114753332695,
+  "fold_f1": [
+    0.8478149974494134,
+    0.8543556392264248,
+    0.8446704067321178
+  ],
+  "components": [
+    {
+      "id": "efb5b5a5ca52",
+      "model": "lightgbm",
+      "block": "reference",
+      "weight": 0.1975
+    },
+    {
+      "id": "eb6a4a0aa4a0",
+      "model": "xgboost",
+      "block": "reference",
+      "weight": 0.2035
+    },
+    {
+      "id": "cdb478cfe91b",
+      "model": "boost",
+      "block": "intent",
+      "weight": 0.1995
+    },
+    {
+      "id": "7c2a1c464a80",
+      "model": "additive",
+      "block": "intent",
+      "weight": 0.3995
+    }
+  ],
+  "seconds": 0.002,
+  "oof_storage": "weighted_members"
+}

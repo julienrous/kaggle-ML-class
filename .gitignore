@@ -12,3 +12,8 @@ Kaggle_Challenge_M2
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Sorties de travail de Julien
+work/
+iteration2_runs/
+reproduction/

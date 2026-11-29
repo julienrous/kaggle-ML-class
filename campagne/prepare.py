@@ -129,7 +129,7 @@ def prepare(raw, out):
     if (not offers.row_id.is_unique or offers.duplicated(["user_id", "concert_id"]).any()
             or not offers.groupby("user_id").size().eq(5).all() or offers.concert_id.nunique() != 5):
         raise ValueError("Expected one row for each of the same five concerts per user")
-    with (raw / FILES[3]).open() as stream:
+    with (raw / FILES[3]).open(encoding="utf-8") as stream:
         history = json.load(stream)
     if not offers.prediction_at.eq(history["history_ends_before"]).all():
         raise ValueError("Inconsistent snapshot")

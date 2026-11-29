@@ -126,7 +126,7 @@ def search(args, data, folder):
         result = evaluate(data, config, args.threads)
         result["id"] = ident
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
-        tmp.write_text(json.dumps(result, indent=2))
+        tmp.write_text(json.dumps(result, indent=2), encoding="utf-8")
         tmp.replace(path)
         done += 1
         print(f"{ident} {result['model']:9} {result['block']:20} "
@@ -156,7 +156,7 @@ def main():
         if args.action == "search":
             search(args, data, folder)
             return
-        results = sorted((json.loads(f.read_text()) for f in folder.glob("*.json")),
+        results = sorted((json.loads(f.read_text(encoding="utf-8")) for f in folder.glob("*.json")),
                          key=lambda r: (-r["f1_oof"], r["id"]))
         if not results:
             p.error("no results yet; run search")
@@ -179,7 +179,7 @@ def main():
         if len(pred) != 20000 or len(set(data["test_ids"])) != len(pred):
             raise ValueError("Invalid submission length or IDs")
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        with args.out.open("w", newline="") as stream:
+        with args.out.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(["row_id", "buy"])
             writer.writerows(zip(data["test_ids"], pred))

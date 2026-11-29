@@ -7,7 +7,7 @@ import pandas as pd
 
 
 def mesures(data, offres):
-    with (data / "music_app.json").open() as stream:
+    with (data / "music_app.json").open(encoding="utf-8") as stream:
         historique = json.load(stream)
     instant = historique["history_ends_before"]
     if not offres.prediction_at.eq(instant).all():

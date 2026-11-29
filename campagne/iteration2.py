@@ -1,6 +1,5 @@
 """Group-validated, resumable adaptive Kaggle campaign. Run from the project directory."""
 import argparse
-import fcntl
 import json
 from itertools import count
 import random
@@ -8,6 +7,11 @@ import sys
 import time
 import warnings
 from pathlib import Path
+
+try:
+    import fcntl  # verrou de campagne, Linux/macOS seulement
+except ImportError:
+    fcntl = None
 
 import numpy as np
 import pandas as pd
@@ -56,7 +60,7 @@ def build(c, active_column):
 
 def write_json(path, value):
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False))
+    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(path)
 
 
@@ -130,13 +134,14 @@ def main():
         p.error("generations must be nonnegative and population must be positive")
     root = args.runs
     root.mkdir(exist_ok=True, parents=True)
-    lock = (root / ".lock").open("a")
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    lock = (root / ".lock").open("a", encoding="utf-8")
+    if fcntl is not None:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     data, extra, names = load_data()
     signature = dict(data=str(data["key"]), code=fingerprint([Path(i) for i in
                      ("iteration2.py", "iteration2_features.py", "iteration2_experts.py", "experiments.py", "iteration2_ensemble.py")]), population=args.population)
     manifest = root / "manifest.json"
-    if manifest.exists() and json.loads(manifest.read_text()) != signature:
+    if manifest.exists() and json.loads(manifest.read_text(encoding="utf-8")) != signature:
         sys.exit("Code, data or population changed. Use a fresh --runs directory.")
     write_json(manifest, signature)
     cols = [i for i, name in enumerate(data["columns"]) if name.startswith(BLOCKS[WINNER["block"]])]
@@ -151,7 +156,7 @@ def main():
     pred_dir, logs = root / "oof", root / "results"
     pred_dir.mkdir(exist_ok=True)
     logs.mkdir(exist_ok=True)
-    records = {p.stem: json.loads(p.read_text()) for p in logs.glob("*.json")}
+    records = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in logs.glob("*.json")}
     def ordered():
         return sorted(records.values(), key=lambda v: (-v["f1_oof"], v["id"]))
     def publish(c, stage, pred, start=None):
@@ -175,7 +180,7 @@ def main():
         best = ordered()[0]
         out = root / "submission_iteration2.csv"
         stamp = root / "submission_model.json"
-        if out.exists() and stamp.exists() and json.loads(stamp.read_text())["id"] == best["id"]:
+        if out.exists() and stamp.exists() and json.loads(stamp.read_text(encoding="utf-8"))["id"] == best["id"]:
             return
         comps = best["params"]["members"] if best["model"] == "blend" else {best["id"]: 1.}
         scores = np.zeros(len(data["test_ids"]))
@@ -202,7 +207,7 @@ def main():
             export()
             return
         completed = root / "completed.json"
-        first = json.loads(completed.read_text())["stage"] + 1 if completed.is_file() else 0
+        first = json.loads(completed.read_text(encoding="utf-8"))["stage"] + 1 if completed.is_file() else 0
         stages = count(first) if args.until_stopped else range(first, args.generations + 1)
         for stage in stages:
             def fit_config(c):

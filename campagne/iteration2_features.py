@@ -65,7 +65,7 @@ def artist_signals(account, artists, candidates, cutoff, snapshot):
 
 
 def additions(raw, offers):
-    with (raw / "music_app.json").open() as stream:
+    with (raw / "music_app.json").open(encoding="utf-8") as stream:
         h = json.load(stream)
     snapshot = h["history_ends_before"]
     if not offers.prediction_at.eq(snapshot).all():

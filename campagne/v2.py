@@ -17,8 +17,8 @@ from prepare import prepare
 
 
 RESULTATS = Path(__file__).resolve().parents[1] / "resultats"
-RECETTE = json.loads((RESULTATS / "v2_recette.json").read_text())
-V1 = json.loads((RESULTATS / "essais" / (RECETTE["melange_source"] + ".json")).read_text())
+RECETTE = json.loads((RESULTATS / "v2_recette.json").read_text(encoding="utf-8"))
+V1 = json.loads((RESULTATS / "essais" / (RECETTE["melange_source"] + ".json")).read_text(encoding="utf-8"))
 
 
 def charger(data, cache):
@@ -67,7 +67,7 @@ def predire(d, offres, blocs, parts, qualite, train, cible):
     for vue, extra in extras.items():
         predictions = np.empty((len(cible), len(poids)))
         for j, ident in enumerate(poids):
-            essai = json.loads((RESULTATS / "essais" / f"{ident}.json").read_text())
+            essai = json.loads((RESULTATS / "essais" / f"{ident}.json").read_text(encoding="utf-8"))
             table = blocs[essai["block"]]
             if extra is not None:
                 table = pd.concat([table, extra], axis=1)
@@ -149,7 +149,7 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     if args.action == "validation":
         rapport = {g: valider(entrees, g, args.cache) for g in (SEED, *RECETTE["graines_de_controle"])}
-        args.out.write_text(json.dumps(rapport, indent=2, ensure_ascii=False) + "\n")
+        args.out.write_text(json.dumps(rapport, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     else:
         exporter(entrees, args.data, args.out)
 

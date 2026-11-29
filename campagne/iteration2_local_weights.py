@@ -1,11 +1,15 @@
 """One pre-specified local OOF grid around the final four-family incumbent."""
 import argparse
-import fcntl
 from itertools import permutations, product
 import json
 from pathlib import Path
 from shutil import disk_usage
 import time
+
+try:
+    import fcntl  # verrou de campagne, Linux/macOS seulement
+except ImportError:
+    fcntl = None
 
 import numpy as np
 import pandas as pd
@@ -26,8 +30,9 @@ def main():
     group.add_argument("--joint", action="store_true", help="scan all four weights within one percentage point")
     group.add_argument("--fine", action="store_true", help="scan the LightGBM/XGBoost split from 19 to 21 percent")
     args = parser.parse_args()
-    with (ROOT / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with (ROOT / ".lock").open("a", encoding="utf-8") as lock:
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         evaluate(args.fine, args.joint or args.joint_005, args.joint_005)
 
 
@@ -46,7 +51,7 @@ def evaluate(fine, joint, half_step=False):
     if disk_usage(ROOT).free < 20 * GIB:
         raise RuntimeError("Moins de 20 Gio libres")
     logs, oof = ROOT / "results", ROOT / "oof"
-    records = {p.stem: json.loads(p.read_text()) for p in logs.glob("*.json")}
+    records = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in logs.glob("*.json")}
     center = records[CENTER]
     members = center["params"]["members"]
     ids = list(members)

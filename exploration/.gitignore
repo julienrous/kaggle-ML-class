@@ -1,0 +1,4 @@
+# Sorties locales de l'exploration
+submission_logreg.csv
+__pycache__/
+.ipynb_checkpoints/

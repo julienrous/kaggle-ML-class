@@ -8,3 +8,4 @@ lightgbm==4.7.0
 xgboost-cpu==3.4.1; sys_platform != "darwin"
 xgboost==3.4.1; sys_platform == "darwin"
 optuna==5.1.0
+matplotlib==3.11.2
